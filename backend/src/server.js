@@ -9,6 +9,10 @@ const jwt = require("jsonwebtoken");
 const { Pool } = require("pg");
 
 const PORT = Number(process.env.PORT) || 3000;
+if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
+  console.error("Falta JWT_SECRET: no se arranca en producción sin él.");
+  process.exit(1);
+}
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-solo-local";
 const ORIGINS = (process.env.CORS_ORIGIN || "*").split(",").map(s => s.trim());
 

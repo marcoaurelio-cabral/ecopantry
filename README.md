@@ -25,3 +25,21 @@ Sin Docker, con un Postgres propio: copia `backend/.env.example` a `backend/.env
 Para la app web basta un servidor estático en `frontend/`, por ejemplo `npx serve frontend -l 8080` o `python -m http.server 8080 -d frontend`, y abrir `http://localhost:8080`. En local, `config.js` apunta solo a `http://localhost:3000`.
 
 Prueba de extremo a extremo (con la API y la web arrancadas y la base de datos vacía): `pip install playwright && playwright install chromium && python e2e/test.py`.
+
+## Despliegue
+
+La API y la base de datos van en Render y la web en Vercel, ambas conectadas a este repositorio, así que cada push a `main` despliega solo.
+
+Render: en el panel, New → Blueprint, elige este repositorio y Render lee `render.yaml`. Crea el servicio `ecopantry-api` (Docker, plan gratuito) y la base de datos `ecopantry-db`, y genera `JWT_SECRET` automáticamente. Te pedirá `CORS_ORIGIN`: pon la URL de Vercel (por ejemplo `https://ecopantry.vercel.app`); puedes dejarla en `*` hasta tenerla y cambiarla después.
+
+Vercel: Add New → Project, importa este repositorio, pon Root Directory `frontend`, Framework Preset "Other", sin comando de build. Si Render ha dado a la API una URL distinta de `https://ecopantry-api.onrender.com`, cámbiala en `frontend/config.js` y haz push.
+
+Hay que tener en cuenta dos límites del plan gratuito de Render: el servicio se duerme tras unos minutos sin uso y la primera petición puede tardar hasta un minuto (la app muestra un aviso mientras tanto), y la base de datos gratuita caduca pasado un tiempo, así que sirve para la entrega y las pruebas con usuarios, no para dejarla en producción indefinidamente.
+
+## Variables de entorno de la API
+
+`DATABASE_URL` es la cadena de conexión a Postgres. `JWT_SECRET` firma las sesiones; en producción es obligatoria y la API no arranca sin ella. `CORS_ORIGIN` es la lista de orígenes permitidos separados por comas (o `*`). `DATABASE_SSL=true` solo hace falta si se usa una conexión externa que exija SSL. `PORT` es el puerto (3000 por defecto; Render pone el suyo).
+
+## Flujo de trabajo (Git Flow)
+
+`main` contiene solo versiones publicadas y cada una lleva su etiqueta (`v0.1.0`, `v0.2.0`, `v1.0.0`). `develop` es la rama de integración. Las funcionalidades se hacen en `feature/<nombre>` desde `develop` y vuelven con `git merge --no-ff`. Para publicar se abre `release/x.y.z` desde `develop`, se sube la versión y el CHANGELOG, se fusiona en `main` con su etiqueta anotada y se devuelve a `develop`. Los errores urgentes en producción van en `hotfix/x.y.z` desde `main`.
