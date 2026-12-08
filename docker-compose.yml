@@ -1,0 +1,26 @@
+# Entorno local completo: Postgres + API en Docker. El frontend se sirve aparte (ver README).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ecopantry
+      POSTGRES_PASSWORD: ecopantry
+      POSTGRES_DB: ecopantry
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecopantry"]
+      interval: 3s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://ecopantry:ecopantry@db:5432/ecopantry
+      JWT_SECRET: solo-para-desarrollo-local
+      CORS_ORIGIN: "*"
+      PORT: "3000"
+    ports: ["3000:3000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  dbdata:
