@@ -2,6 +2,14 @@
 
 Formato basado en Keep a Changelog; versiones según SemVer.
 
+## [1.0.0] - 2026-12-08
+### Añadido
+- Blueprint de Render (`render.yaml`): API en Docker y Postgres gestionado, con `JWT_SECRET` generado.
+- Configuración de la URL de la API en producción para el despliegue de la web en Vercel.
+- Guía de despliegue y variables de entorno en el README.
+### Seguridad
+- La API se niega a arrancar en producción sin `JWT_SECRET`.
+
 ## [0.2.0] - 2026-12-08
 ### Añadido
 - App web conectada a la API: pantallas de cuenta y de unirse o crear un hogar, datos reales en todas las vistas y sincronización cada 15 s y al volver a la pestaña.
