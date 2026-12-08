@@ -2,6 +2,16 @@
 
 Formato basado en Keep a Changelog; versiones según SemVer.
 
+## [0.2.0] - 2026-12-08
+### Añadido
+- App web conectada a la API: pantallas de cuenta y de unirse o crear un hogar, datos reales en todas las vistas y sincronización cada 15 s y al volver a la pestaña.
+- Escaneo de código de barras con la cámara (si el navegador lo permite) o tecleando el número, con búsqueda en Open Food Facts.
+- Lectura de tickets con OCR en el navegador (Tesseract.js) o pegando el texto, y alta de varios alimentos a la vez.
+- Recetas sugeridas según lo que hay en la nevera, empezando por lo que caduca antes.
+- Prueba de extremo a extremo con Playwright para dos usuarios.
+### Cambiado
+- Los miembros, colores y nombre del hogar salen de la base de datos en lugar de estar fijados en el prototipo.
+
 ## [0.1.0] - 2026-12-08
 ### Añadido
 - API REST en Express con PostgreSQL: registro e inicio de sesión con JWT, hogares con código de invitación de 48 h (regenerar, revocar, salir), nevera compartida con alimentos propios o comunes, retirada como consumido o tirado con aviso automático al dueño, historial con deshacer solo para quien lo registró, avisos entre convivientes con respuesta rápida y preferencia de avisos de consumo.
