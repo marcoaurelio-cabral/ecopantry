@@ -2,6 +2,12 @@
 
 Formato basado en Keep a Changelog; versiones según SemVer.
 
+## [1.0.1] - 2026-12-10
+### Corregido
+- Formulario de añadir: el primer clic en «Guardar en la nevera» se perdía si el foco estaba en la cantidad, porque al salir del campo se repintaba el formulario.
+- Formulario de añadir: tras un intento de guardar, al responder «Sí» a «¿El envase trae fecha?», la fecha y su tipo aparecían ya marcados en rojo antes de poder rellenarlos. Ahora solo se marcan los campos que había al pulsar Guardar.
+- El aviso «Revisa los campos marcados» se oculta al cambiar esa respuesta, para no tapar las opciones que aparecen debajo.
+
 ## [1.0.0] - 2026-12-08
 ### Añadido
 - Blueprint de Render (`render.yaml`): API en Docker y Postgres gestionado, con `JWT_SECRET` generado.
