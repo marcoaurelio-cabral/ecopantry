@@ -154,6 +154,7 @@ function toast(text,undo){
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),6000);
 }
 document.getElementById("toast-undo").addEventListener("click",()=>{const f=undoFn;undoFn=null;document.getElementById("toast").classList.remove("show");if(f)f()});
+function hideToast(){document.getElementById("toast").classList.remove("show")}
 async function run(fn){ if(state.busy) return; state.busy=true; try{ await fn(); }catch(e){ toast(e.message); } finally{ state.busy=false; } }
 
 /* ---------- Cuenta y hogar ---------- */
@@ -324,8 +325,8 @@ function validate(){
   } else if(!effectiveDate()) e.date="No conocemos este alimento. Elige un atajo para estimar la fecha.";
   return e;
 }
-function fieldMsg(key){return errors[key]&&(touched[key]||touched._submit)?`<div class="msg msg-error" id="err-${key}">${ICONS.error}<span>${esc(errors[key])}</span></div>`:""}
-const inv=(k)=>errors[k]&&(touched[k]||touched._submit)?'aria-invalid="true" aria-describedby="err-'+k+'"':"";
+function fieldMsg(key){return errors[key]&&touched[key]?`<div class="msg msg-error" id="err-${key}">${ICONS.error}<span>${esc(errors[key])}</span></div>`:""}
+const inv=(k)=>errors[k]&&touched[k]?'aria-invalid="true" aria-describedby="err-'+k+'"':"";
 function vManual(){
   if(state.param!=="keep"){ if(state.draft&&!F.fromScan){F={...blankForm(),...state.draft}} else if(!F.fromScan) F=blankForm(); errors={}; touched={}; }
   state.param="keep";
@@ -394,7 +395,7 @@ function vManual(){
 }
 
 async function submitForm(){
-  touched._submit=true; errors=validate();
+  errors=validate(); Object.keys(errors).forEach(k=>touched[k]=true); // solo los campos que había al pulsar Guardar
   if(Object.keys(errors).length){
     render();
     const first=screenEl.querySelector('[aria-invalid="true"]');
@@ -660,10 +661,11 @@ function bindForm(){
   form.querySelectorAll('input[name="owner"]').forEach(r=>r.addEventListener("change",()=>{F.owner=r.value}));
   const qty=form.querySelector("#f-qty");
   qty.addEventListener("input",()=>{F.qty=qty.value});
-  qty.addEventListener("blur",()=>{touched.qty=true;rerender()});
+  // Si el foco va a un botón (p. ej. Guardar), no repintar: se perdería ese clic
+  qty.addEventListener("blur",e=>{touched.qty=true;if(e.relatedTarget&&e.relatedTarget.closest("button"))return;rerender()});
   form.querySelectorAll("[data-qstep]").forEach(b=>b.addEventListener("click",()=>{const step=["g","ml"].includes(F.unit)?50:["kg","l"].includes(F.unit)?0.5:1;let v=(Number(String(F.qty).replace(",","."))||0)+step*Number(b.dataset.qstep);v=Math.max(step,Math.round(v*10)/10);F.qty=String(v);touched.qty=true;rerender('[data-qstep="'+b.dataset.qstep+'"]')}));
   form.querySelector("#f-unit").addEventListener("change",e=>{F.unit=e.target.value;if(["g","ml"].includes(F.unit)&&Number(F.qty)<10)F.qty="100";if(["ud","paquete"].includes(F.unit)&&Number(F.qty)>99)F.qty="1";rerender("#f-unit")});
-  form.querySelectorAll('input[name="hasDate"]').forEach(r=>r.addEventListener("change",()=>{F.hasDate=r.value;touched.hasDate=true;rerender('input[name="hasDate"][value="'+r.value+'"]')}));
+  form.querySelectorAll('input[name="hasDate"]').forEach(r=>r.addEventListener("change",()=>{F.hasDate=r.value;touched.hasDate=true;touched.date=false;touched.dtype=false;hideToast();rerender('input[name="hasDate"][value="'+r.value+'"]')}));
   form.querySelectorAll('input[name="dtype"]').forEach(r=>r.addEventListener("change",()=>{F.dtype=r.value;touched.dtype=true;rerender('input[name="dtype"][value="'+r.value+'"]')}));
   const date=form.querySelector("#f-date");
   date?.addEventListener("change",()=>{F.date=date.value;F.confirmPast=false;touched.date=true;rerender("#f-date")});
