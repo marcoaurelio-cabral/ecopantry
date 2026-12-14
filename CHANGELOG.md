@@ -2,6 +2,10 @@
 
 Formato basado en Keep a Changelog; versiones según SemVer.
 
+## [1.0.2] - 2026-12-14
+### Corregido
+- La web apuntaba a una URL de la API que no era la nuestra.
+
 ## [1.0.1] - 2026-12-10
 ### Corregido
 - Formulario de añadir: el primer clic en «Guardar en la nevera» se perdía si el foco estaba en la cantidad, porque al salir del campo se repintaba el formulario.
