@@ -2,6 +2,19 @@
 
 Formato basado en Keep a Changelog; versiones según SemVer.
 
+## [1.1.0] - 2026-12-30
+### Cambiado
+- La web ya no es la maqueta de un móvil: ocupa toda la pantalla en el móvil y desde 900 px usa un menú lateral y rejillas.
+### Accesibilidad (WCAG 2.2 AA)
+- Título por pantalla, enlace «Saltar al contenido», listas y encabezados reales.
+- El foco no se pierde al repintar y vuelve al botón al cerrar un panel.
+- Errores junto al campo con sugerencia; instrucciones de formato fuera del placeholder; campos obligatorios marcados.
+- Bordes de campo con contraste 3:1, objetivos de 24 px y sin scroll horizontal a 320 px.
+- El aviso con «Deshacer» ya no desaparece a los 6 s; la actualización automática se puede desactivar en Hogar.
+- Revocar el código de invitación pide confirmación.
+### Añadido
+- e2e/accesibilidad.py (prueba automática), ACCESIBILIDAD.md (los 55 criterios) y CLAUDE.md (normas del proyecto).
+
 ## [1.0.2] - 2026-12-14
 ### Corregido
 - La web apuntaba a una URL de la API que no era la nuestra.
