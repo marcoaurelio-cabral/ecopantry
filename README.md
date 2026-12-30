@@ -6,9 +6,11 @@ App para compartir la nevera de un piso o una familia: quién ha comprado qué, 
 
 `backend/` es la API REST (Node 22, Express y PostgreSQL), empaquetada con Docker. Gestiona cuentas, hogares con código de invitación, la nevera, el historial con deshacer y los avisos entre convivientes.
 
-`frontend/` es la app web (HTML, CSS y JavaScript sin dependencias ni compilación) que consume la API. Es el prototipo de la iteración 2 conectado a datos reales.
+`frontend/` es la app web (HTML, CSS y JavaScript sin dependencias ni compilación) que consume la API. Es adaptativa: en el móvil ocupa toda la pantalla con la navegación abajo y en escritorio usa un menú lateral y rejillas. Cumple WCAG 2.2 nivel AA; `ACCESIBILIDAD.md` explica cómo se cumple cada criterio y `CLAUDE.md` recoge las normas para que siga siendo así.
 
 `e2e/test.py` es una prueba de extremo a extremo con Playwright: dos usuarios crean y comparten un hogar, añaden alimentos, se avisan, retiran y deshacen.
+
+`e2e/accesibilidad.py` es la prueba automática de accesibilidad: recorre todas las pantallas a 320, 390 y 1280 px, en horizontal y con zoom al 200 %, con axe-core y comprobaciones propias de WCAG 2.2 AA.
 
 ## Arrancarlo en local
 
@@ -25,6 +27,8 @@ Sin Docker, con un Postgres propio: copia `backend/.env.example` a `backend/.env
 Para la app web basta un servidor estático en `frontend/`, por ejemplo `npx serve frontend -l 8080` o `python -m http.server 8080 -d frontend`, y abrir `http://localhost:8080`. En local, `config.js` apunta solo a `http://localhost:3000`.
 
 Prueba de extremo a extremo (con la API y la web arrancadas y la base de datos vacía): `pip install playwright && playwright install chromium && python e2e/test.py`.
+
+Prueba de accesibilidad (con la API y la web arrancadas; crea sus propias cuentas de prueba): `python e2e/accesibilidad.py`. Tiene que terminar sin incumplimientos antes de publicar una versión.
 
 ## Despliegue
 
