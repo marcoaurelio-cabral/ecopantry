@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     names=ana.locator(".item-name").all_inner_texts(); print("ana nevera:",names)
     assert any("Huevos" in n for n in names)
     # Ana usa 2 huevos de Luis
-    ana.locator('.item[aria-label^="Huevos, de Luis"]').click()
+    ana.locator(".item", has_text="Huevos").filter(has_text="Luis").first.click()
     ana.get_by_role("button",name="Retirar").click()
     ana.click('[data-step="-1"]'); ana.click('[data-step="-1"]'); ana.click('[data-step="-1"]'); ana.click('[data-step="-1"]')
     ana.get_by_role("button",name="Confirmar").click()
@@ -67,13 +67,13 @@ with sync_playwright() as pw:
     ana.locator("[data-undo-h]").first.click(); expect(ana.locator("#toast-text")).to_contain_text("devuelto")
     ana.locator('[data-tab="nevera"]').click(); print("tras deshacer:",ana.locator(".item-meta").all_inner_texts())
     # Detalle: respuesta de Luis visible
-    ana.locator('.item[aria-label^="Huevos, de Luis"]').click()
+    ana.locator(".item", has_text="Huevos").filter(has_text="Luis").first.click()
     print("hilo:",ana.locator(".thread").inner_text().replace("\n"," | "))
     # Recetas
     ana.locator('[data-tab="recetas"]').click(); print("recetas:",ana.locator(".recipe h2").all_inner_texts())
     ana.screenshot(path="recetas.png")
     # Salir/revocar
-    ana.locator(".home-chip").click(); ana.get_by_role("button",name="Revocar").click(); expect(ana.get_by_role("button",name="Generar código")).to_be_visible()
+    ana.locator(".home-chip").click(); ana.locator("#revoke").click(); ana.locator("#revoke-yes").click(); expect(ana.get_by_role("button",name="Generar código")).to_be_visible()
     ana.screenshot(path="hogar.png")
     b.close()
 print("ERRORES:",errs or "ninguno")
